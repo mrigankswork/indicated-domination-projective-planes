@@ -1,0 +1,20 @@
+name: checks
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: q = 3, strategy certificate
+        run: python3 checks/check_q3.py
+      - name: q = 3, search and exit positions
+        run: python3 checks/q3.py && python3 checks/q3_exits.py
+      - name: q = 2 and 3, full table
+        run: gcc -O2 -o /tmp/dp checks/dp.c && /tmp/dp 2 | tee /tmp/o && /tmp/dp 3 | tee -a /tmp/o && grep -q 'q=2: value 8 ' /tmp/o && grep -q 'q=3: value 13 ' /tmp/o
+      - name: q = 4 and 5, strategy against every reply
+        run: g++ -O2 -std=c++17 -o /tmp/exh checks/exh.cpp && /tmp/exh 4 24 | tee /tmp/o && /tmp/exh 5 26 | tee -a /tmp/o && test "$(grep -c 'total <= v for every Staller play' /tmp/o)" = 2
+      - name: identity, lemmas and strategy on six planes
+        run: python3 checks/check.py
