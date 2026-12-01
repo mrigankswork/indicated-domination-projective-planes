@@ -15,7 +15,12 @@ For q ≥ 4 it is a counting argument by hand, for all planes: Dominator may pla
 For q = 3 it is a finite computation, with a strategy certificate.
 
 ## Status
-Not peer reviewed. **No human expert has read it. There is no Lean formalisation yet.** Found, written and checked with AI assistance (Claude, Anthropic). Two AI reviews so far, both on 1 December 2026:
+Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic).
+
+**Lean: the case q ≥ 4 is proved in Lean 4 with Mathlib** ([lean/](lean/), added on 2 December 2026), for every finite projective plane of order q ≥ 4, axioms `propext`, `Classical.choice`, `Quot.sound` only. The cases q = 3 and q = 2 are not in Lean.
+A separate Claude instance compared the Lean statement with the paper's definitions and rebuilt everything (ACCEPT); Gemini has not reviewed the Lean files.
+
+Reviews of the written proof, both on 1 December 2026:
 
 | review | sections 1-4 (q ≥ 4) | section 5 (q = 3) |
 |---|---|---|
@@ -25,6 +30,10 @@ Not peer reviewed. **No human expert has read it. There is no Lean formalisation
 Corrections and references are very welcome: please open an issue.
 
 ## What can be checked by machine
+Lean (q ≥ 4): `cd lean && lake exe cache get && ./check.sh` builds the proof, checks the axioms and replays every file in the kernel checker `leanchecker`. To know what is claimed, read `lean/PlaneStatement.lean` (with Mathlib's `Configuration.ProjectivePlane`) or the theorem `textbook` in `lean/PlaneTextbook.lean` (a bare incidence relation with the textbook axioms).
+
+Programs:
+
 | file | what it checks | time |
 |---|---|---|
 | `checks/check_q3.py`, `checks/q3_certificate.json` | explicit winning strategy for Dominator on the plane of order 3 (989 positions) | < 1 s |
@@ -33,7 +42,7 @@ Corrections and references are very welcome: please open an issue.
 | `checks/exh.cpp` | q = 4 and q = 5: the written strategy against **every** Staller reply (218,050 and 9,389,762 positions) | seconds, up to 512 MB |
 | `checks/check.py` | identity, lemmas and all case conditions asserted at every position of thousands of games on PG(2,q), q = 4, 5, 7, 8, 9, and on the Hall plane of order 9 | seconds |
 
-The proof for q ≥ 4 does not depend on any program. GitHub Actions runs all of them.
+The proof for q ≥ 4 does not depend on any program. GitHub Actions runs all of them, and the Lean build.
 
 ## Prior work we know of
 - Proposition 4.1 and Theorem 2.2 of arXiv 2611.38026 (bounds for every plane; q = 2).

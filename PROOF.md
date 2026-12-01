@@ -1,6 +1,6 @@
 # The indicated domination number of the incidence graph of a projective plane (answer to Question 5.3 of arXiv:2611.38026v1)
 
-Version 1.2, 1 December 2026. Found and written with AI assistance (Claude, Anthropic); reviewed by a second Claude instance and by Google Gemini. Not peer reviewed, not read by a human expert, not formalised in Lean.
+Version 1.3, 2 December 2026 (text of the proof unchanged since 1.2). Found and written with AI assistance (Claude, Anthropic); reviewed by a second Claude instance and by Google Gemini. Not peer reviewed, not read by a human expert. Sections 1-4 (q >= 4) are formalised in Lean 4 (folder `lean/`); q = 3 is not.
 
 **Theorem.** Let P be a projective plane of order q >= 2, v = q^2+q+1, H its incidence graph (2v vertices). Then gamma_i(H) = v if q >= 3, and gamma_i(H) = v+1 = 8 if q = 2.
 

@@ -1,0 +1,13 @@
+module
+
+import PlanePG
+import PlaneTextbook
+
+#check @IndicatedDomination.isLeast_dominatorWins
+#check @IndicatedDomination.indicatedDominationNumber_incidenceGraph
+#print axioms IndicatedDomination.isLeast_dominatorWins
+#print axioms IndicatedDomination.indicatedDominationNumber_incidenceGraph
+#print axioms IndicatedDomination.indicatedDominationNumber_PG
+#print axioms IndicatedDomination.textbook
+#print axioms IndicatedDomination.sanity_complete
+#print axioms IndicatedDomination.sanity_empty
