@@ -49,7 +49,7 @@ In all cases the game ends within v moves. ∎
 Remark (why the proof does not cover q = 2, 3). The choice of u in (b) fails: for q = 3 each of the four points of U lies on exactly one extending line, for q = 2 both points of U lie on extending lines (and there the value really is v+1).
 
 ## 5. q = 3
-The plane of order 3 is unique, so one finite computation suffices. The set X of dominated vertices is a sufficient state: if z is not in X, then no vertex of N[z] was selected, so the legal replies to z and the next set X ∪ N[y] depend on X only. Three checks, all in `checks/`:
+The plane of order 3 is unique (classical; checked again by `checks/unique3.py`), so one finite computation suffices. The set X of dominated vertices is a sufficient state: if z is not in X, then no vertex of N[z] was selected, so the legal replies to z and the next set X ∪ N[y] depend on X only. Three checks, all in `checks/`:
 1. `dp.c`: the value for all 2^26 sets X, f(X) = 1 + min over z not in X of max over y in N[z] of f(X ∪ N[y]); f(empty set) = 13 (and 8 for q = 2).
 2. `q3_certificate.json`: an explicit winning strategy for Dominator (989 positions: X and the number of moves left -> the vertex to indicate), checked by the short independent program `check_q3.py`, which first checks the axioms of the plane {l, l+1, l+3, l+9} mod 13.
 3. `q3_exits.py`: the strategy of Section 4 also works for q = 3 in a longer form. Every position with t = 3, s <= 2, K = a = 0 (10,764 of them, no symmetry used) is won within at most four further moves, each branch ending with e < 0 or with the hypotheses of Lemma 1 or 1* (exhaustive, exact integers). Cases with K + a >= 1 are covered by Lemma 1* as in Section 4.

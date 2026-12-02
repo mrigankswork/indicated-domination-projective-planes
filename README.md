@@ -18,14 +18,14 @@ For q = 3 it is a finite computation, with a strategy certificate.
 Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic).
 
 **Lean: the case q ≥ 4 is proved in Lean 4 with Mathlib** ([lean/](lean/), added on 2 December 2026), for every finite projective plane of order q ≥ 4, axioms `propext`, `Classical.choice`, `Quot.sound` only. The cases q = 3 and q = 2 are not in Lean.
-A separate Claude instance compared the Lean statement with the paper's definitions and rebuilt everything (ACCEPT); Gemini has not reviewed the Lean files.
+Two reviews of the Lean files: a separate Claude instance compared the statement with the paper's definitions and rebuilt and re-checked everything (ACCEPT); Google Gemini read the statement and the proofs as mathematics, without running Lean (ACCEPT).
 
 Reviews of the written proof, both on 1 December 2026:
 
 | review | sections 1-4 (q ≥ 4) | section 5 (q = 3) |
 |---|---|---|
 | a separate Claude instance, hostile referee, own programs | ACCEPT | recomputed, agrees |
-| Google Gemini | ACCEPT | UNSURE: it had not been given the programs or a certificate. The certificate and its checker were added because of this; Gemini has not reviewed them. |
+| Google Gemini | ACCEPT | UNSURE twice. First round: no programs had been supplied, so the certificate and its checker were added. Second round (2 December): a clean run of `check_q3.py` proves γ_i ≤ 13 and the lower bound holds, but the certificate file and `check.py` were not in the prompt, and the uniqueness of the plane of order 3 was only cited. Its two questions about `check.py` have answers in the code (`tau` is the exact polynomial, not clamped at 0; `Rs` is R*, the dominated lines minus T); uniqueness is now checked by `checks/unique3.py`. |
 
 Corrections and references are very welcome: please open an issue.
 
@@ -37,6 +37,7 @@ Programs:
 | file | what it checks | time |
 |---|---|---|
 | `checks/check_q3.py`, `checks/q3_certificate.json` | explicit winning strategy for Dominator on the plane of order 3 (989 positions) | < 1 s |
+| `checks/unique3.py` | every projective plane of order 3 is isomorphic to the one used above (exhaustive search over a normal form, explicit isomorphisms) | < 1 s |
 | `checks/dp.c` | exact value for q = 2 and q = 3 over all sets of dominated vertices (2^14 and 2^26) | seconds, 64 MB |
 | `checks/q3.py`, `checks/q3_exits.py` | independent search for q = 3; the strategy of section 4 carried through for q = 3 (10,764 positions) | seconds |
 | `checks/exh.cpp` | q = 4 and q = 5: the written strategy against **every** Staller reply (218,050 and 9,389,762 positions) | seconds, up to 512 MB |
