@@ -18,7 +18,7 @@ For q = 3 it is a finite computation, with a strategy certificate.
 **[DESIGNS.md](DESIGNS.md)** extends the question to incidence graphs of 2-(v,k,λ) designs with b blocks. Proved there: b <= γ_i <= b+1 for every design; γ_i = b under a **packing criterion** (any design with a parallel class, k = 2, k = v-1, affine spaces, point-line designs of PG(n,q) for n >= 3, Hermitian unitals, every STS(13) and STS(15)); γ_i = b for **every** design of fixed block size k on enough points; and bounds on every play (Grundy domination) for a prime criterion and for dense symmetric designs. The Fano plane is the only known design with γ_i != b, and we conjecture it is the only one. The symmetric case with λ >= 2 was claimed independently on 4 December 2026 (FlareZ123/sniper); see the credit section of DESIGNS.md. Not peer reviewed, not in Lean; programs in [checks/designs/](checks/designs/) (`./run_all.sh`).
 
 ## Status
-Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic).
+Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic & Codex 6.2, OpenAI).
 
 **Lean: the case q ≥ 4 is proved in Lean 4 with Mathlib** ([lean/](lean/), added on 2 December 2026), for every finite projective plane of order q ≥ 4, axioms `propext`, `Classical.choice`, `Quot.sound` only. The cases q = 3 and q = 2 are not in Lean.
 Two reviews of the Lean files: a separate Claude instance compared the statement with the paper's definitions and rebuilt and re-checked everything (ACCEPT); Google Gemini read the statement and the proofs as mathematics, without running Lean (ACCEPT).
