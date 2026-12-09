@@ -250,7 +250,7 @@ planes (q²+q+1, q², q²−q) and the trivial designs (v, v−1, v−2). Thm 9 
 | 2-(64,28,12) | 2.33 | Menon design | Thm 6 (ℓ=3); midpoint thm (Sol draft; Claude: no defect) | 2-(64,36,20) : Thm 7 |
 | 2-(67,33,16) | 2.06 | Hadamard design | Thm 6 (ℓ=2); midpoint thm (Sol draft; Claude: no defect) | 2-(67,34,17) : Thm 7 |
 | 2-(70,24,8) | 3.00 | Janko–Trung 1984; 3718+ with an order-6 automorphism (arXiv 2211.01237) | midpoint thm (Sol draft; Claude: no defect) | 2-(70,46,30) : Thm 7 |
-| 2-(71,15,3) | 5.00 | Rijeka D1.MAT (our data/sol-open71-rijeka-d1.json) | λ=3, k≤15 counting proof (sol/open-symmetric.md; Claude: no defect) on top of the midpoint reduction; not searched | 2-(71,56,44) : Thm 7 |
+| 2-(71,15,3) | 5.00 | Rijeka D1.MAT (our data/sol-open71-rijeka-d1.json) | λ=3, k≤15 counting proof (sol/open-symmetric.md; Claude: no defect) on top of the midpoint reduction; searched; not completed within the 2-hour cap (≥57.48 billion states); covered by Theorem 11 | 2-(71,56,44) : Thm 7 |
 | 2-(71,35,17) | 2.06 | Hadamard design | Thm 6 (ℓ=17); midpoint thm (Sol draft; Claude: no defect) | 2-(71,36,18) : Thm 7 |
 | 2-(75,37,18) | 2.06 | Hadamard design | Thm 6 (ℓ=2); midpoint thm (Sol draft; Claude: no defect) | 2-(75,38,19) : Thm 7 |
 | 2-(79,13,2) | 6.50 | biplanes (2 known) | Thm 6 (ℓ=2) | 2-(79,66,55) : Thm 7 |
@@ -291,8 +291,8 @@ plus 1 min with the full relaxed hypotheses (NOW=0). They are evidence, not proo
 **(5\*) probes on the open-parameter designs (2026-12-09, 19:01–19:37Z, heavy slot claimed on to-sol.md; logs
 `data/claude_small/ineq5_probe_open.log`, `ineq5_probe_open61.log`).** These were run at the user's request. 2-(45,12,3) and
 2-(71,15,3) are now covered by the λ = 3 proof, but that proof has not yet been checked by a human, so the probes are an
-independent check. 2-(61,16,4) is still open. 2-(96,20,4) was not probed (Sol's file `data/sol-open96-mcfarland.json` is
-available). The 61-point input was verified independently by Claude (every point pair and every block pair count is 4).
+independent check. 2-(61,16,4) was then still open (both 61 and 96 are now covered by Theorem 12). 2-(96,20,4) (`data/sol-open96-mcfarland.json`)
+was probed later, 22:02–22:11Z (log `data/claude_small/ineq5_probe_open96.log`). The 61-point input was verified independently by Claude (every point pair and every block pair count is 4).
 Each design ran 8 min with W dropped, then 1 min with W kept.
 
 | design | (v,k,λ) | d_* | configurations tested | non-trivial | violations | minimum slack, non-trivial | with W kept |
@@ -301,5 +301,6 @@ Each design ran 8 min with W dropped, then 1 min with W kept.
 | sol-open45-spence-01 | (45,12,3) | 3 | 2,389,128 | 1,392,939 | 0 | 4 | 0 |
 | sol-open71-rijeka-d1 | (71,15,3) | 4 | 1,632,625 | 1,301,035 | 0 | 7 | 0 |
 | sol-open61-cepulic-01 (Ćepulić 2000) | (61,16,4) | 3 | 1,517,502 | 259,070 | 0 | 12 | 0 |
+| sol-open96-mcfarland | (96,20,4) | 4 | 1,047,993 | 572,920 | 0 | 13 | 0 |
 
 η_C and η_D: definition equals set formulas throughout (0 mismatches). Random guided search, not exhaustive: evidence only.

@@ -20,7 +20,7 @@ For q = 3 it is a finite computation, with a strategy certificate.
 **The longest play (new, 9 December 2026):** found in a co-drive of GPT-6.2 Sol (OpenAI, via Codex) and Claude Opus 5.5 (Anthropic), not reviewed by a human. [DESIGNS.md, Section 10](DESIGNS.md#10-the-longest-play-for-λ--2-added-9-december-2026): every play has at most b moves when λ >= max{2, k-1} (Theorem 9); for symmetric designs with λ >= 3 and k <= λ(⌊λ/2⌋+1), with λ = 3 and k <= 15, and with λ = 4 and k <= 20 (Theorems 10-12), so for every symmetric design with λ >= 2 and v <= 100 (Corollary 10.5); and Conjecture G (γ_gr = b for every design with λ >= 2), checked with two separately written searches on 100 designs including all 78 triplanes 2-(25,9,3). Programs in [checks/grundy-lambda2/](checks/grundy-lambda2/).
 
 ## Status
-Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic & Codex 6.2, OpenAI).
+Not peer reviewed. **No human expert has read it.** Found, written and checked with AI assistance (Claude, Anthropic & GPT-6.2 (OpenAI, via Codex)).
 
 **Lean: the case q ≥ 4 is proved in Lean 4 with Mathlib** ([lean/](lean/), added on 2 December 2026), for every finite projective plane of order q ≥ 4, axioms `propext`, `Classical.choice`, `Quot.sound` only. The cases q = 3 and q = 2 are not in Lean.
 Two reviews of the Lean files: a separate Claude instance compared the statement with the paper's definitions and rebuilt and re-checked everything (ACCEPT); Google Gemini read the statement and the proofs as mathematics, without running Lean (ACCEPT).
