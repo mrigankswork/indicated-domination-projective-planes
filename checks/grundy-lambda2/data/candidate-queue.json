@@ -1,0 +1,173 @@
+[
+  {
+    "file": "data/sol-candidate-7-3-2-disjoint.json",
+    "v": 7,
+    "k": 3,
+    "lambda": 2,
+    "r": 6,
+    "b": 14,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-10-4-2-simple.json",
+    "v": 10,
+    "k": 4,
+    "lambda": 2,
+    "r": 6,
+    "b": 15,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-7-3-3-simple.json",
+    "v": 7,
+    "k": 3,
+    "lambda": 3,
+    "r": 9,
+    "b": 21,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-7-3-3-partial-repeat.json",
+    "v": 7,
+    "k": 3,
+    "lambda": 3,
+    "r": 9,
+    "b": 21,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-11-5-4-simple.json",
+    "v": 11,
+    "k": 5,
+    "lambda": 4,
+    "r": 10,
+    "b": 22,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-11-6-6-simple.json",
+    "v": 11,
+    "k": 6,
+    "lambda": 6,
+    "r": 12,
+    "b": 22,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-9-3-2-indecomposable.json",
+    "v": 9,
+    "k": 3,
+    "lambda": 2,
+    "r": 8,
+    "b": 24,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-7-3-4-simple.json",
+    "v": 7,
+    "k": 3,
+    "lambda": 4,
+    "r": 12,
+    "b": 28,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-13-4-2-simple.json",
+    "v": 13,
+    "k": 4,
+    "lambda": 2,
+    "r": 8,
+    "b": 26,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-13-4-2-repeat.json",
+    "v": 13,
+    "k": 4,
+    "lambda": 2,
+    "r": 8,
+    "b": 26,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-10-4-4-repeat.json",
+    "v": 10,
+    "k": 4,
+    "lambda": 4,
+    "r": 12,
+    "b": 30,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-9-3-3-simple.json",
+    "v": 9,
+    "k": 3,
+    "lambda": 3,
+    "r": 12,
+    "b": 36,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-9-3-3-partial-repeat.json",
+    "v": 9,
+    "k": 3,
+    "lambda": 3,
+    "r": 12,
+    "b": 36,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-7-2-2-edges.json",
+    "v": 7,
+    "k": 2,
+    "lambda": 2,
+    "r": 12,
+    "b": 42,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-6-2-3-edges.json",
+    "v": 6,
+    "k": 2,
+    "lambda": 3,
+    "r": 15,
+    "b": 45,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-13-4-3-simple.json",
+    "v": 13,
+    "k": 4,
+    "lambda": 3,
+    "r": 12,
+    "b": 39,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-16-4-2-simple.json",
+    "v": 16,
+    "k": 4,
+    "lambda": 2,
+    "r": 10,
+    "b": 40,
+    "simple": true
+  },
+  {
+    "file": "data/sol-candidate-16-4-2-repeat.json",
+    "v": 16,
+    "k": 4,
+    "lambda": 2,
+    "r": 10,
+    "b": 40,
+    "simple": false
+  },
+  {
+    "file": "data/sol-candidate-9-3-4-repeat.json",
+    "v": 9,
+    "k": 3,
+    "lambda": 4,
+    "r": 16,
+    "b": 48,
+    "simple": false
+  }
+]

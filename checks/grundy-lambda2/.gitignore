@@ -1,0 +1,7 @@
+claude_rank_search
+rerun-*.log
+rerun-*.jsonl
+data/sol-spence25-*.json
+data/sol-library25-*.json
+data/spence-25-9-3.txt
+data/25_9_3.gz

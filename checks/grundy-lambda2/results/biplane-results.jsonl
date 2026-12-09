@@ -1,0 +1,3 @@
+{"design": "sol-biplane16-01", "v": 16, "k": 6, "lambda": 2, "b": 16, "target": 17, "answer": "NO", "play": null, "expanded_states": 18481}
+{"design": "sol-biplane16-02", "v": 16, "k": 6, "lambda": 2, "b": 16, "target": 17, "answer": "NO", "play": null, "expanded_states": 20656}
+{"design": "sol-biplane16-03", "v": 16, "k": 6, "lambda": 2, "b": 16, "target": 17, "answer": "NO", "play": null, "expanded_states": 21691}

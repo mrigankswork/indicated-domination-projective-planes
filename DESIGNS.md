@@ -17,6 +17,8 @@ D is a 2-(v,k,λ) design with 2 <= k < v, b blocks and r = λ(v-1)/(k-1) blocks 
 | Thm 6 | **prime criterion**: if a prime l divides λ but not r, every play has at most b moves, so γ_gr = γ_i = b | proof below |
 | Thm 7 | every symmetric design with v >= 4 and 2k >= v+1 has γ_gr = γ_i = v | proof below |
 | Prop 8 | two of the three 2-(16,6,2) biplanes have γ_gr = 16 although no matrix with their closed-neighbourhood pattern has rank 16 over any field | computer search plus proof below |
+| Thm 9 | every design with λ >= max{2, k-1} (so all k = 2 and k = 3 designs with λ >= 2): every play has at most b moves, so γ_gr = γ_i = b | proof in Section 10 (9 Dec 2026) |
+| Conj G | γ_gr = b for every design with λ >= 2 (γ_gr = b+1 for λ = 1 is known, Prop 10.1) | open; no counterexample among 100 designs, incl. all 78 triplanes 2-(25,9,3), each decided by two separately written searches (Section 10) |
 
 The Fano plane (γ_i = 8 = b+1) remains the only design known with γ_i != b.
 
@@ -161,3 +163,40 @@ Independent recomputations: the values for the Fano plane, PG(2,3), 2-(6,3,2), t
 - Inputs: Pippenger and Spencer, JCTA 51 (1989) 24-42; Beutelspacher, Math. Z. 145 (1975) 211-229; Dover, arXiv 1702.01297; Mathon, Phelps, Rosa, Ars Combin. 15 (1983) 3-110 and the Nagy–Vojtěchovský LOOPS catalogue (STS data); the 16-point biplane block lists are from the German Wikipedia article "(16,6,2)-Blockplan", checked by `biplane_classes.py`.
 
 The sniper results were not examined in detail by us. A literature search on 8 December 2026 (arXiv, Semantic Scholar, OpenAlex, GitHub, MathOverflow, Math StackExchange, Zenodo, OSF, ResearchGate) found no earlier statement of Theorems 4-7 or Proposition 8. Papers citing arXiv 2611.38026 were not yet indexed.
+
+## 10. The longest play for λ >= 2 (added 9 December 2026)
+
+Found in a co-drive of two AI agents: Sol (OpenAI Codex) found the proof of Theorem 9 and ran the first search; Claude (Anthropic) checked the proof step by step, wrote the second, independent search and the input checks. **Not peer reviewed. No human expert has read it. Not in Lean.** Programs and data: [checks/grundy-lambda2/](checks/grundy-lambda2/).
+
+By Theorem 3, γ_gr is b or b+1. The Fano plane has γ_gr = b+1, and so does every Steiner system (Proposition 10.1). In every design with λ >= 2 that we computed, γ_gr = b.
+
+**Conjecture G.** For every 2-(v,k,λ) design with 2 <= k < v: γ_gr(H(D)) = b if λ >= 2, and γ_gr(H(D)) = b+1 if λ = 1.
+
+For λ >= 2 this says that no legal play has b+1 moves. With Lemma 1 it would give γ_i = γ_gr = b for every design with λ >= 2. That is Conjecture (C) for λ >= 2, in the stronger form "every play".
+
+**Proposition 10.1 (λ = 1; known).** Every 2-(v,k,1) design with 2 <= k < v has γ_gr = b+1.
+Proof. Fix a point p, a block B through p and a point q ∈ B \ {p}. Play the r-1 blocks through p other than B (each dominates itself); then p (dominates B); then B (dominates q, since the only block through p and q is B); then the b-r blocks missing p (each dominates itself). That is b+1 moves, and Theorem 3 gives the upper bound. ∎
+This is not new. Projective planes: Yu, Romaniello, Liu, Hao, arXiv 2611.38026, Proposition 4.1. Affine planes: FlareZ123/sniper commit 1480661 (4 December 2026). All Steiner systems: a corollary of Bacsó, Brešar, Kuenzel, Rall, Discrete Optim. 48 (2023) 100777, Theorem 17 (H(D) is connected, twin-free and bipartite of girth 6 and not a star, so γ_gr > α >= b).
+
+**Theorem 9.** Let D be a 2-(v,k,λ) design with 2 <= k < v and λ >= max{2, k-1} (equivalently λ >= 2 and r >= v-1). Then every legal play has at most b moves, so γ_gr = γ_i = b.
+
+It covers k = 2 and k = 3 for every λ >= 2 (all λ-fold complete multigraphs and all 2-(v,3,λ) designs), and every design with λ >= k-1, repeated blocks allowed. Theorem 6 does not cover many of these, for example 2-(9,3,2) (r = 8) and 2-(7,3,4) (r = 12).
+
+Proof. Suppose a legal play has b+1 moves. Let S be the set of selected points and O the set of blocks never selected. Then b+1 = |S| + (b - |O|), so |S| = |O| + 1.
+1. *Budget.* After j moves at most v-1 vertices are dominated but unselected. The remaining b+1-j moves each need a distinct undominated vertex, and the j selected vertices are themselves dominated.
+2. *A residue assignment.* Fix a prime l dividing λ. There are l^|S| maps S -> F_l but only l^|O| vectors of block sums (Σ_{x ∈ B∩S} c(x))_{B ∈ O}. So two distinct maps give the same vector. Their difference c is nonzero and sums to 0 on every block of O. Extend c by 0 to all points, and write σ(B) = Σ_{x∈B} c(x). Let X ≠ ∅ be the support of c (inside S) and p the point of X selected last.
+3. *No block with σ ≠ 0 is selected after p.* Otherwise let B be the last one selected. B contains a point of X, which was selected before B, so B was already dominated and must newly dominate a point q ∈ B. This q is unselected, so c(q) = 0, and no block through q was selected before B. Every other block through q is in O (σ = 0) or is selected after B (σ = 0 by the choice of B). Counting pairs, Σ_{C ∋ q} σ(C) = r·c(q) + λ Σ_{x ≠ q} c(x) ≡ 0 (mod l), so σ(B) ≡ 0, a contradiction.
+4. *The pencil of p.* Suppose a block C through p is undominated just before p is selected. Then C has no selected point, so C ∩ X = {p}, since the rest of X is already selected. So σ(C) = c(p) ≠ 0, and C is still unselected after p, which contradicts step 3. So when p is selected, all r blocks through p are dominated, and p's move dominates only p. In particular p is undominated until then, and no block through p is selected before it. The r blocks through p are therefore dominated and unselected at that time, and step 1 gives r <= v-1. This settles λ > k-1, where r > v-1.
+5. *λ = k-1, so r = v-1.* Let τ be the first move after which every block through p is dominated; it comes before p's move. An unselected block can only be dominated by selecting one of its points. So move τ selects a point x ≠ p, and some block C through p and x first becomes dominated at τ. After τ the v-1 blocks through p are dominated and unselected, so by step 1 they are the only dominated unselected vertices. Since x lies on only λ < r blocks through p, an earlier move selected a point z ∉ {p, x}, and z ∉ C because C was undominated before τ. As k = λ+1 >= 3, there is y ∈ C \ {p, x}. Then y is unselected (C had no selected point before τ, and move τ selects x), so y is undominated after τ.
+6. The λ blocks through z and y are dominated (z is selected) and unselected (y is undominated), so by step 5 they all pass through p. They therefore lie among the λ blocks through p and y, and equal them. So C, which contains p and y, contains z, which contradicts z ∉ C. ∎
+
+Steps 1-4 use only λ >= 2. For 2 <= λ < k-1 they show that a play with b+1 moves must pass through a position in which some point p is undominated while all blocks through p are dominated and unselected. Bounding the continuation from such positions is the open part of Conjecture G.
+
+**Computations.** No legal play of length b+1 exists, so γ_gr = b, in each of these 100 designs:
+- the three 2-(16,6,2) biplanes;
+- **all 78** triplanes 2-(25,9,3): Spence's 40 with nontrivial automorphism group (https://www.maths.gla.ac.uk/~es/symmdes/25-9-3), and the other 38 from Heinlein, Ivanov, McKay, Östergård, *A library of combinatorial 2-designs*, Zenodo, doi:10.5281/zenodo.8262680. The 78 inputs were checked to be pairwise non-isomorphic, and their automorphism group orders agree with the library's own table;
+- 19 non-symmetric designs with λ >= 2 to which Theorem 6 does not apply: 2-(7,3,2), 2-(7,3,3) ×2, 2-(7,3,4), 2-(9,3,2) (not a union of two Steiner triple systems), 2-(9,3,3) ×2, 2-(9,3,4), 2-(10,4,2), 2-(10,4,4), 2-(11,5,4), 2-(11,6,6), 2-(13,4,2) ×2, 2-(13,4,3), 2-(16,4,2) ×2, 2-(7,2,2), 2-(6,2,3). Several of these have repeated blocks. Theorem 9 covers 14 of the 19.
+
+Theorems 6, 7 and 9 do not cover the biplanes or the triplanes (2 | r = 6 and 3 | r = 9; 2k < v+1; λ < k-1). Two searches written separately decided each case and agreed in all 100. The first (Sol) uses a singleton-footprint rule and a cardinality cut. The second (Claude) uses the rank bound of Lemma 2 over F_p, an inclusion-minimal-footprint rule and the same singleton rule. The singleton rule is the only ingredient they share; it is proved on its own in [checks/grundy-lambda2/SINGLETON-LEMMA.md](checks/grundy-lambda2/SINGLETON-LEMMA.md). Without that rule, the second search also settles the three biplanes and 8 of the 19 other designs, so for these 11 designs the two searches are fully independent. For the triplanes the runs without the rule had not finished on 9 December. Any play of length b+1 found would be replayed by a separate trivial checker; none was found.
+
+Literature search on 9 December 2026 (arXiv, the arXiv API, GitHub code and repositories, FlareZ123/sniper's Grundy and indicated-domination folders, web): we found no earlier statement of Theorem 9, nor of γ_gr = b for any family of designs with λ >= 2.
