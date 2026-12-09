@@ -18,7 +18,10 @@ D is a 2-(v,k,λ) design with 2 <= k < v, b blocks and r = λ(v-1)/(k-1) blocks 
 | Thm 7 | every symmetric design with v >= 4 and 2k >= v+1 has γ_gr = γ_i = v | proof below |
 | Prop 8 | two of the three 2-(16,6,2) biplanes have γ_gr = 16 although no matrix with their closed-neighbourhood pattern has rank 16 over any field | computer search plus proof below |
 | Thm 9 | every design with λ >= max{2, k-1} (so all k = 2 and k = 3 designs with λ >= 2): every play has at most b moves, so γ_gr = γ_i = b | proof in Section 10 (9 Dec 2026) |
-| Conj G | γ_gr = b for every design with λ >= 2 (γ_gr = b+1 for λ = 1 is known, Prop 10.1) | open; no counterexample among 100 designs, incl. all 78 triplanes 2-(25,9,3), each decided by two separately written searches (Section 10) |
+| Thm 10 | symmetric designs with λ >= 3 and k <= λ(⌊λ/2⌋+1): every play has at most v moves | proof in Section 10 (9 Dec 2026) |
+| Thm 11, Thm 12 | symmetric designs with λ = 3, k <= 15 and with λ = 4, k <= 20: every play has at most v moves | proofs in Section 10 (9 Dec 2026) |
+| Cor 10.5 | every symmetric design with λ >= 2 and v <= 100 has γ_gr = γ_i = v | Section 10 (Theorems 6, 7, 10-12, Bruck-Ryser-Chowla, computation for 2-(16,6,2)) |
+| Conj G | γ_gr = b for every design with λ >= 2 (γ_gr = b+1 for λ = 1 is known, Prop 10.1) | open; proved for symmetric designs in the ranges of Theorems 7 and 10-12, so for all symmetric designs with v <= 100 (Cor 10.5); no counterexample among 100 designs, incl. all 78 triplanes 2-(25,9,3), each decided by two separately written searches (Section 10) |
 
 The Fano plane (γ_i = 8 = b+1) remains the only design known with γ_i != b.
 
@@ -166,7 +169,7 @@ The sniper results were not examined in detail by us. A literature search on 8 D
 
 ## 10. The longest play for λ >= 2 (added 9 December 2026)
 
-Found in a co-drive of two AI agents: Sol (OpenAI Codex) found the proof of Theorem 9 and ran the first search; Claude (Anthropic) checked the proof step by step, wrote the second, independent search and the input checks. **Not peer reviewed. No human expert has read it. Not in Lean.** Programs and data: [checks/grundy-lambda2/](checks/grundy-lambda2/).
+Found in a co-drive of two AI agents. GPT-6.2 Sol (OpenAI, via Codex) found the proofs of Theorems 9-12 and ran the first search. Claude Opus 5.5 (Anthropic) checked each proof step by step, wrote the second, independent search and did the input checks. Theorems 9–12 were also checked step by step by a separate Claude Opus 5.5 session (claude.ai) that took no part in the co-drive; it brute-forced the last case of Theorem 12. This is not a human review. **Not peer reviewed. No human expert has read it. Not in Lean.** Programs and data: [checks/grundy-lambda2/](checks/grundy-lambda2/).
 
 By Theorem 3, γ_gr is b or b+1. The Fano plane has γ_gr = b+1, and so does every Steiner system (Proposition 10.1). In every design with λ >= 2 that we computed, γ_gr = b.
 
@@ -192,11 +195,178 @@ Proof. Suppose a legal play has b+1 moves. Let S be the set of selected points a
 
 Steps 1-4 use only λ >= 2. For 2 <= λ < k-1 they show that a play with b+1 moves must pass through a position in which some point p is undominated while all blocks through p are dominated and unselected. Bounding the continuation from such positions is the open part of Conjecture G.
 
+### Symmetric designs: Theorems 10-12
+
+In this subsection D is a symmetric 2-(v,k,λ) design with λ >= 2. So b = v, r = k, any two distinct blocks meet in exactly λ points, and λ(v-1) = k(k-1). The dual design, whose points are the blocks of D, is again a symmetric 2-(v,k,λ) design, and its incidence graph is H(D) with the two sides exchanged. Write x = k/λ and ρ = x - 1, so that v = λx² - x + 1.
+
+Suppose a legal play y_1, ..., y_L has L = v+1 moves. For each move choose a *witness* x_i ∈ N[y_i] that is undominated just before move i. The witnesses are distinct, and x_j ∉ N[y_i] whenever i < j. Let W be the number of vertices that are dominated but unselected after a given prefix. By Step 1 of the proof of Theorem 9, W <= v-1 after every prefix.
+
+**Lemma 10.2 (reversal).** Then x_L, ..., x_1 is also a legal play of length v+1, with witnesses y_L, ..., y_1.
+Proof. For i < j we have x_j ∉ N[y_i], which is the same as y_i ∉ N[x_j]. So when x_i is played after x_L, ..., x_{i+1}, the vertex y_i ∈ N[x_i] is still undominated. ∎
+
+**Lemma 10.3 (pivots).** Every legal play of length v+1 contains a block C whose move dominates no vertex except C itself. At least ⌈k/λ⌉ blocks are selected before C, and C is its own witness. The same holds for a point p in place of a block, with ⌈k/λ⌉ earlier selected points.
+Proof. For the point p, apply Steps 2-4 of the proof of Theorem 9, which use only λ >= 2 and b+1 moves.
+- The move p dominates only p, and the r = k blocks through p are dominated and unselected at that time.
+- No block through p was selected earlier, since p was undominated. So these k blocks were dominated by earlier selected points.
+- Each earlier point lies on exactly λ of them, so there are at least ⌈k/λ⌉ such points.
+
+Applied to the dual design, the same steps give the block C. Here C has no point selected before its move, and its k points are dominated by earlier blocks, each meeting C in λ points. ∎
+
+**Lemma 10.4 (counting).** For a set of s >= 1 points let d(s) be the number of blocks meeting it. Then
+
+  d(s) >= k²s / (k + λ(s-1)) = (v+ρ)s / (s+ρ),
+
+and the same holds dually. Put φ(s) = s(v-s)/(s+ρ), which is concave for s >= 0.
+- (a) After a prefix with m points and n blocks selected, W >= φ(m) + φ(n).
+- (b) If s points and u blocks have no incidences, then (s+ρ)(u+ρ) <= ρ(v+ρ).
+
+Proof. For a point set P with |P| = s we have Σ_B |B ∩ P| = ks and Σ_B |B ∩ P|² = ks + λs(s-1), so the bound follows from Cauchy-Schwarz.
+- (a) At least d(m) - n blocks are dominated and unselected, and dually at least d(n) - m points. The sum is (d(m) - m) + (d(n) - n).
+- (b) u <= v - d(s); rearrange. ∎
+
+**Theorem 10.** Let D be a symmetric 2-(v,k,λ) design with λ >= 3 and k <= λ(⌊λ/2⌋ + 1). Then every legal play has at most v moves, so γ_gr = γ_i = v.
+
+Proof. If k <= 2λ, then 2k >= v+1 and Theorem 7 applies. So let k > 2λ, that is x > 2, and put d* = ⌈x⌉ - 1. Suppose there is a legal play of length L = v+1, with witnesses as above.
+1. *Minority bound.* Consider a prefix of j moves, either of the play or of the reversed play (Lemma 10.2), where j is ⌊L/2⌋ or ⌈L/2⌉. Let it select m points and n blocks. We show min(m, n) <= d*.
+
+   Suppose instead m, n >= t = d* + 1. By concavity, φ(m) + φ(n) >= φ(t) + φ(j - t). We show this sum is at least v, which contradicts W <= v-1 by Lemma 10.4(a).
+   - First, 2φ(x) - v = ((λ-2)x² - x + 1)/(2x-1) and 2φ(x+1) - v = (λ-1)x - 3. Both are at least 1, and at least 4/3 when x >= 4. By concavity the same bounds hold at t ∈ [x, x+1].
+   - Next write j - t = v/2 - z with z ∈ [x-1, x+1]. Then 2φ(v/2 - z) - v = ((z-ρ)v - 2z²)/(v/2 - z + ρ). This equals -4ρ²/v at z = x-1 and is >= 0 at z = x+1, so it is >= -4ρ²/v throughout.
+   - Finally, 4ρ² <= v when 2 < x <= 4 (since v - 4ρ² >= -x² + 7x - 3 > 0), and 3ρ² < v when x >= 4. So (2φ(t) - v) + (2φ(j-t) - v) >= 0.
+
+   This arithmetic was also checked exactly by a program for every integral parameter set with v <= 20000.
+2. *Same majority type.* Cut at j = ⌊(v+1)/2⌋. Apply step 1 to y_1, ..., y_j and to the reversed prefix x_L, ..., x_{j+1}. Each contains at least v/2 - d* vertices of a single type, its majority.
+
+   Suppose the two majority types differ. Then the early majority and the late majority form a point set and a block set with no incidences, because y_i ∉ N[x_l] for i <= j < l. Both satisfy size + ρ >= v/2 - 1, since d* <= x = ρ + 1. But v >= 8ρ (as v - 8ρ >= 3x² - 9x + 9 > 0) and v > 8, so (v/2 - 1)² > 9v²/64 >= ρ(v+ρ). This contradicts Lemma 10.4(b).
+
+   Replacing D by its dual if necessary, both majorities are points.
+3. *The leftover points.* Let S and T be the points and blocks among y_1, ..., y_j, and let R and H be the points and blocks among x_{j+1}, ..., x_L. Put a = |T| and h = |H|, both at most d*.
+   - S ∩ R = ∅, because an early selected point is dominated before any late move. So Z = (all points) \ (S ∪ R) has |Z| = v - (j - a) - (L - j - h) = a + h - 1.
+   - No early selected vertex is adjacent to a late witness. So T ∩ H = ∅, the blocks of T miss R, and the blocks of H miss S.
+   - Hence K = (∪T) ∩ (∪H) ⊆ Z. In particular, every block of T meets every block of H in λ points of K.
+4. *Pivots on both sides of the cut.* Lemma 10.3 gives a block C preceded by at least d* + 1 > a selected blocks. So C comes after the cut, and since C is its own witness, C ∈ H. Applied to the reversed play, Lemma 10.3 gives a block D = x_i = y_i with i <= j, so D ∈ T. Thus a, h >= 1, and C ≠ D.
+5. Now C ∩ D ⊆ K ⊆ Z gives λ <= a + h - 1 <= 2d* - 1. But k <= λ(⌊λ/2⌋ + 1) means ⌈x⌉ <= ⌊λ/2⌋ + 1, that is 2d* <= λ, a contradiction. ∎
+
+Steps 1-4 use only λ >= 3 and k > 2λ. So a legal play of length v+1 in any symmetric design with λ >= 3 and k > 2λ yields, after dualizing, all of the following:
+- disjoint block families T and H with 1 <= a, h <= ⌈k/λ⌉ - 1;
+- K ⊆ Z with |Z| = a + h - 1;
+- blocks C ∈ H and D ∈ T as in step 4.
+
+We call this a *midpoint configuration*. To rule one out it suffices to show |Z| >= a + h. Theorems 11 and 12 do this for λ = 3 and λ = 4. In both, "family" means T or H, and a block *faces* each block of the other family. Each pair of faces meets in λ points of K, and a pair of points lies in exactly λ blocks.
+
+**Theorem 11.** Every symmetric 2-(v,k,3) design with k <= 15 has every legal play of length at most v, so γ_gr = γ_i = v. This covers 2-(25,9,3), 2-(31,10,3), 2-(45,12,3) and 2-(71,15,3).
+
+Proof. If k <= 6, Theorem 7 applies. If 7 <= k <= 15, suppose there is a play of length v+1 and take its midpoint configuration, with a, h <= 4. A pair of points of a block B lies in at most two blocks other than B, and hence in at most two blocks facing B.
+- (i) A block facing at least three blocks contains at least four points of K. Otherwise three of the triples it shares with them would coincide, putting a pair in four blocks.
+- (ii) Let a block B have exactly four points in K and face four blocks. The four triples on B ∩ K use 4·3 = 12 = 2·C(4,2) pair slots. So every pair of B ∩ K lies in B and in two facing blocks, and any other block of B's family contains at most one point of B ∩ K.
+
+We show |K| >= a + h in every case except (1,4), up to order.
+- a + h <= 3: one triple already gives |K| >= 3.
+- (1,3): by (i), |K| >= 4.
+- (2,2): if |K| = 3, all four blocks contain K, putting a pair in four blocks.
+- (2,3): the two blocks of the smaller family each contain at least four points of K by (i). If |K| <= 4, both contain K, so they meet in 4 > 3 points.
+- (3,3): if |K| <= 5, the six blocks give at least 6·C(4,2) = 36 point pairs inside K. But K has at most 3·C(5,2) = 30 slots.
+- (2,4) and (3,4): suppose |K| <= a + h - 1 <= 6.
+  - A block of the smaller family faces four blocks. If it had exactly four points in K, then by (ii) any other block of its family would have at most 1 + (|K| - 4) <= 3 points in K, contradicting (i).
+  - So each block of the smaller family has at least five points in K, and two of them meet in at least 5 + 5 - |K| >= 4 points. Contradiction.
+- (4,4): suppose |K| <= 7.
+  - If all eight blocks have at least five points in K, they give at least 80 pairs against 3·C(7,2) = 63 slots.
+  - Otherwise some block A has exactly four points in K. By (i) and (ii), each of the three other blocks of its family has at least three points in K \ A, which has at most three points. So |K| = 7, and these three blocks all contain the three points O = K \ A, which saturates the pairs of O.
+  - A block B' facing A contains at most one point of O. So for each sibling A_i of A, B' ∩ A_i ⊆ (A_i ∩ A) ∪ (B' ∩ O) has at most 2 < 3 points. Contradiction.
+
+Case (1,4). Reversing the play exchanges T and H, so we may take T = {D} and |H| = 4. Then K = D ∩ (∪H).
+- If |K| >= 5, then |Z| >= 5 > a + h - 1 = 4, a contradiction. Otherwise (i) and (ii) give |K| = 4, with every pair of K saturated by D and two blocks of H.
+- Since D misses R, after the first L - j moves of the reversed play the dominated points of D are exactly those of K. So the k - 4 >= 3 points of D \ K are undominated there.
+- Before D's own move in the reversed play, D is undominated, so no point of D is selected. Yet all of D's points are dominated by then. So D \ K is dominated by blocks.
+- The first such block E is an early witness, so E ∉ H ∪ {D}. It contains at most one point of K by saturation, so it newly dominates at least two points of D \ K, at most one of which is its witness. Let u be another one.
+  - u ∉ R, because u was undominated after the reversed first half.
+  - u ∉ S. If u = y_m, then y_m is undominated in the reversed play until move m and dominated by move m, which forces m to be E's move. But u is not E's witness.
+- So u ∈ Z \ K, and |Z| >= 5. Contradiction. ∎
+
+**Theorem 12.** Every symmetric 2-(v,k,4) design with k <= 20 has every legal play of length at most v, so γ_gr = γ_i = v. This covers 2-(19,9,4), 2-(40,13,4), 2-(61,16,4), 2-(69,17,4) and 2-(96,20,4).
+
+Proof. If k <= 8, Theorem 7 applies. If 9 <= k <= 20, take a midpoint configuration, with a, h <= 4 and a <= h after exchanging families. We show |K| >= a + h. Every block has at least four points of K, namely its intersection with any facing block.
+- (i) A block facing four blocks has at least five points of K. Otherwise those four blocks all contain its four points of K, and a pair lies in five blocks.
+- (ii) Suppose a block A has exactly four points of K, faces exactly three blocks, and has a sibling, and |K| <= 6. Each pair of A ∩ K already lies in four blocks: A and the three facing blocks. So the sibling contains at most one point of A ∩ K, and at most 1 + (|K| - 4) <= 3 points of K, which is impossible. Hence, if |K| <= 6, a block that faces exactly three blocks and has a sibling has at least five points of K.
+
+The cases:
+- a + h <= 4: |K| >= 4.
+- a + h = 5: if |K| <= 4, all five blocks contain K, putting a pair in five blocks.
+- (2,4) and (3,3) with |K| <= 5: by (i), respectively (ii), the smaller family has two blocks with at least five points of K each. They share at least five points, but two blocks meet in four.
+- (3,4) with |K| <= 6: by (i) and (ii), all seven blocks have at least five points of K. That gives at least 7·10 = 70 pairs inside K against 4·C(6,2) = 60 slots.
+- (4,4) with |K| <= 7:
+  - The (3,4) case used only the two incidence properties, so it applies to three blocks of T together with all of H. Their cross-intersection set lies inside K and has at least seven points, so |K| = 7. All eight blocks have at least five points of K by (i). That is at least 80 pairs against 4·C(7,2) = 84 slots. A block with six points would add C(6,2) - C(5,2) = 5 more, so every block meets K in exactly five points.
+  - These eight 5-sets are distinct, because two blocks share only four points. Their complements in K are eight distinct edges, forming two families E and F of four edges each. Since facing 5-sets share exactly four points, every edge of E meets every edge of F in exactly one vertex.
+  - If E has two disjoint edges ab and cd, then F = {ac, ad, bc, bd}. The only edges meeting all four in exactly one vertex are ab and cd, contradicting |E| = 4.
+  - Otherwise the edges of E pairwise intersect. A triangle has only three edges, so they all pass through one vertex a. Every edge of F must then also contain a, since an edge avoiding a can meet at most two of the four other endpoints. That puts eight distinct edges through a on seven vertices, but there are only six.
+
+In every case |Z| >= |K| >= a + h, contradicting |Z| = a + h - 1. ∎
+
+**Corollary 10.5.** Every symmetric 2-(v,k,λ) design with λ >= 2 and v <= 100 has γ_gr = γ_i = v.
+
+Proof. Complements: a design with 2k >= v+1 is covered by Theorem 7, and every symmetric design or its complement has 2k >= v+1. So assume k <= v/2. Among the integral parameter sets (v,k,λ) with λ >= 2, k <= v/2 and v <= 100, Theorems 6, 10, 11 and 12 leave only six uncovered:
+- 2-(29,8,2), 2-(46,10,2), 2-(67,12,2), 2-(92,14,2) and 2-(77,20,5): no design exists, by the Bruck-Ryser-Chowla theorem;
+- 2-(16,6,2): there are exactly three designs (Hussain 1945), and the computations below settle all three. ∎
+
+So far γ_gr = b is known for λ >= 2 in three situations:
+- when a prime divides λ but not r (Theorem 6);
+- when λ >= k-1 (Theorem 9);
+- for symmetric designs in the ranges of Theorems 7 and 10-12, and all symmetric designs with v <= 100.
+
+Still open:
+- symmetric designs not covered by Theorems 6, 7 and 10-12. These are: λ >= 5 with k > λ(⌊λ/2⌋+1); λ = 4 with k > 20; λ = 3 with k > 15; and λ = 2 with even k >= 8. The smallest open parameter sets passing Bruck-Ryser-Chowla for λ = 2, 5, 4 and 3 are 2-(121,16,2), 2-(121,25,5), 2-(139,24,4) and 2-(291,30,3). For λ = 2 the counting in the style of Theorems 11 and 12 cannot work as it stands: in a 2-(16,6,2) biplane, real plays give configurations with |K| < a + h, so the length v+1 must be used again;
+- 2-designs that are not symmetric, outside Theorems 6 and 9.
+
+**Coverage of the known symmetric designs with v <= 100.** The table lists every parameter set with λ >= 2, v <= 100 and k <= v/2 that passes the Bruck-Ryser-Chowla condition and has a known design. The complement of each is covered by Theorem 7. Admissible sets whose existence was not checked here are covered too: 2-(41,16,6), (49,16,5), (61,25,10), (66,26,10), (69,17,4), (71,21,6), (78,22,6), (81,16,3), (85,28,9), (85,36,15) and (97,33,11). 2-(81,16,3) is a known open existence case.
+
+| parameters | known designs | covered by |
+|---|---|---|
+| 2-(11,5,2) | Hadamard | Thm 6 (l = 2) |
+| 2-(15,7,3) | PG(3,2) planes; Hadamard | Thm 6 (l = 3), Thm 11 |
+| 2-(16,6,2) | the 3 biplanes (all) | computation on all three designs (two fully independent searches) |
+| 2-(19,9,4) | Hadamard | Thm 6 (l = 2), Thm 10, Thm 12 |
+| 2-(23,11,5) | Hadamard | Thm 6 (l = 5), Thm 10 |
+| 2-(25,9,3) | the 78 triplanes (all) | Thm 11; also computation on all 78 |
+| 2-(27,13,6) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(31,10,3) | 151 designs (Spence, Des. Codes Cryptogr. 2 (1992) 127–136, doi:10.1007/BF00124892) | Thm 6 (l = 3), Thm 11 |
+| 2-(31,15,7) | Hadamard | Thm 6 (l = 7), Thm 10 |
+| 2-(35,17,8) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(36,15,6) | Menon | Thm 6 (l = 2), Thm 10 |
+| 2-(37,9,2) | biplanes | Thm 6 (l = 2) |
+| 2-(39,19,9) | Hadamard | Thm 6 (l = 3), Thm 10 |
+| 2-(40,13,4) | PG(3,3) planes | Thm 6 (l = 2), Thm 12 |
+| 2-(43,21,10) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(45,12,3) | unitary (Praeger 2007); from SRG(45,12,3,3) (Coolsaet–Degraer–Spence) | Thm 11; both designs above also searched |
+| 2-(47,23,11) | Hadamard | Thm 6 (l = 11), Thm 10 |
+| 2-(51,25,12) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(55,27,13) | Hadamard | Thm 6 (l = 13), Thm 10 |
+| 2-(56,11,2) | biplanes | Thm 6 (l = 2) |
+| 2-(59,29,14) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(61,16,4) | Trung 1984; Ćepulić 2000 | Thm 12 |
+| 2-(63,31,15) | Hadamard | Thm 6 (l = 3), Thm 10 |
+| 2-(64,28,12) | Menon | Thm 6 (l = 3), Thm 10 |
+| 2-(67,33,16) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(70,24,8) | Janko–Trung 1984 | Thm 10 |
+| 2-(71,15,3) | Rukavina, Rijeka catalogue (D1) | Thm 11 |
+| 2-(71,35,17) | Hadamard | Thm 6 (l = 17), Thm 10 |
+| 2-(75,37,18) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(79,13,2) | biplanes | Thm 6 (l = 2) |
+| 2-(79,27,9) | Held–Pavčević | Thm 10 |
+| 2-(79,39,19) | Hadamard | Thm 6 (l = 19), Thm 10 |
+| 2-(83,41,20) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(85,21,5) | PG(3,4) planes | Thm 6 (l = 5) |
+| 2-(87,43,21) | Hadamard | Thm 6 (l = 3), Thm 10 |
+| 2-(91,45,22) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(95,47,23) | Hadamard | Thm 6 (l = 23), Thm 10 |
+| 2-(96,20,4) | McFarland 1973 (difference sets) | Thm 12 |
+| 2-(99,49,24) | Hadamard | Thm 6 (l = 2), Thm 10 |
+| 2-(100,45,20) | Menon | Thm 6 (l = 2), Thm 10 |
+
 **Computations.** No legal play of length b+1 exists, so γ_gr = b, in each of these 100 designs:
 - the three 2-(16,6,2) biplanes;
 - **all 78** triplanes 2-(25,9,3): Spence's 40 with nontrivial automorphism group (https://www.maths.gla.ac.uk/~es/symmdes/25-9-3), and the other 38 from Heinlein, Ivanov, McKay, Östergård, *A library of combinatorial 2-designs*, Zenodo, doi:10.5281/zenodo.8262680. The 78 inputs were checked to be pairwise non-isomorphic, and their automorphism group orders agree with the library's own table;
 - 19 non-symmetric designs with λ >= 2 to which Theorem 6 does not apply: 2-(7,3,2), 2-(7,3,3) ×2, 2-(7,3,4), 2-(9,3,2) (not a union of two Steiner triple systems), 2-(9,3,3) ×2, 2-(9,3,4), 2-(10,4,2), 2-(10,4,4), 2-(11,5,4), 2-(11,6,6), 2-(13,4,2) ×2, 2-(13,4,3), 2-(16,4,2) ×2, 2-(7,2,2), 2-(6,2,3). Several of these have repeated blocks. Theorem 9 covers 14 of the 19.
 
-Theorems 6, 7 and 9 do not cover the biplanes or the triplanes (2 | r = 6 and 3 | r = 9; 2k < v+1; λ < k-1). Two searches written separately decided each case and agreed in all 100. The first (Sol) uses a singleton-footprint rule and a cardinality cut. The second (Claude) uses the rank bound of Lemma 2 over F_p, an inclusion-minimal-footprint rule and the same singleton rule. The singleton rule is the only ingredient they share; it is proved on its own in [checks/grundy-lambda2/SINGLETON-LEMMA.md](checks/grundy-lambda2/SINGLETON-LEMMA.md). Without that rule, the second search also settles the three biplanes and 8 of the 19 other designs, so for these 11 designs the two searches are fully independent. For the triplanes the runs without the rule had not finished on 9 December. Any play of length b+1 found would be replayed by a separate trivial checker; none was found.
+Theorems 6, 7 and 9 do not cover the biplanes or the triplanes (2 | r = 6 and 3 | r = 9; 2k < v+1; λ < k-1). Two searches written separately decided each case and agreed in all 100. The first (Sol) uses a singleton-footprint rule and a cardinality cut. The second (Claude) uses the rank bound of Lemma 2 over F_p, an inclusion-minimal-footprint rule and the same singleton rule. The singleton rule is the only ingredient they share; it is proved on its own in [checks/grundy-lambda2/SINGLETON-LEMMA.md](checks/grundy-lambda2/SINGLETON-LEMMA.md). Without that rule, the second search also settles the three biplanes and 8 of the 19 other designs, so for these 11 designs the two searches are fully independent. Without the rule the second search also settled one triplane (library line 7, trivial automorphism group) in 1 h 43 min, making 12 designs fully independent. The other two triplane runs without the rule were postponed. Both 2-(45,12,3) designs in the coverage table (Praeger's unitary design and the one from the first Coolsaet-Degraer-Spence strongly regular graph) were also searched, by the first search only: no play of length 46. Any play of length b+1 found would be replayed by a separate trivial checker; none was found.
 
-Literature search on 9 December 2026 (arXiv, the arXiv API, GitHub code and repositories, FlareZ123/sniper's Grundy and indicated-domination folders, web): we found no earlier statement of Theorem 9, nor of γ_gr = b for any family of designs with λ >= 2.
+Literature search on 9 December 2026 (arXiv, the arXiv API, GitHub code and repositories, FlareZ123/sniper's Grundy and indicated-domination folders, web): we found no earlier statement of Theorem 9, nor of γ_gr = b for any family of designs with λ >= 2. A second search that evening, for Theorems 10-12, found no earlier statement of γ_gr = v for symmetric designs. The closest result is FlareZ123/sniper, [problems/projective-plane-indicated-domination/im-results/all-symmetric-designs-agent17.md](https://github.com/FlareZ123/sniper/blob/60e248374b2e13f7313de73dc8f6bd80e419293d/problems/projective-plane-indicated-domination/im-results/all-symmetric-designs-agent17.md) (Agent 17, added in commit 60e24837 on 4 December 2026, marked as pending independent review). It proves γ_i = v for every symmetric design with λ >= 2. For the designs of Theorems 10-12 and Corollary 10.5 that also follows from our results, since b <= γ_i <= γ_gr = v, but our results do not follow from it: they bound every legal play, not only the value under best play.
