@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{hyperref}
+\definecolor{inkblue}{HTML}{223D58}
+\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue,
+ pdftitle={A local proof that the indicated domination number of the projective plane of order 3 is 13}, pdfauthor={Federico Romaniello},
+ pdfsubject={Indicated domination in a projective plane of order 3}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\Rp}{R^{*}}
+\newcommand{\taux}[1]{\tau_{#1}}
+\newcommand{\gain}{g}
+\title{A local proof that the indicated domination number\\ of the projective plane of order~3 is~13}
+\author{Federico Romaniello}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement and notation}
+
+\begin{theorem}\label{thm:main}
+If $\Pi$ is a projective plane of order $3$ and $H_\Pi$ is its incidence graph, then
+\[
+\gi(H_\Pi)=13.
+\]
+\end{theorem}
+
+The plane has thirteen points and thirteen lines. Each point lies on four lines and each line contains four points. Distinct points determine a unique line, and distinct lines meet in a unique point.
+
+In the indicated domination game, Dominator indicates an undominated vertex and Staller selects a vertex in its closed neighbourhood. Selected vertices dominate themselves and their neighbours. Dominator minimizes the number of moves, while Staller maximizes it.
+
+For a position, let $S,T$ be the selected points and selected lines, with $s=|S|$, $t=|T|$. Let $U,W$ be the undominated points and lines, and let $R,\Rp$ be the dominated but unselected points and lines. Write $\beta$ for the number of selected lines that contain no selected point. Thus $\beta$ is a local count; the total number of lines is always thirteen. Put
+\[
+e=12-|R|-|\Rp|,
+\qquad
+\taux{s}=\frac{(3-s)(4-s)}2.
+\]
+In particular, $\taux{0}=6$, $\taux{1}=3$, $\taux{2}=1$, and $\taux{3}=0$.
+
+The lower bound is immediate: Staller can always select a point, either the indicated point itself or a point on the indicated line. No line is then selected, so every point is dominated only when it is selected. All thirteen points must be selected. Hence $\gi(H_\Pi)\ge13$. It remains to give Dominator a strategy guaranteeing at most thirteen moves.
+
+\section{The potential and saving one move}
+
+Every move selects a new vertex. If it dominates $g\ge1$ new vertices, the total number of dominated vertices increases by $g$ and the number of selected vertices increases by one. Therefore
+\begin{equation}\label{eq:potential}
+(|R|+|\Rp|)'=|R|+|\Rp|+g-1,
+\qquad e'=e+1-g.
+\end{equation}
+In particular, $e$ never increases. At the end of a play of length $L$, all twenty-six vertices are dominated, and
+\[
+L=26-|R|-|\Rp|=14+e_{\mathrm{final}}.
+\]
+Consequently, if $e<0$ at any stage, every legal continuation ends within thirteen moves in total. When $e=0$, it is enough to indicate a vertex for which every Staller response dominates at least two new vertices.
+
+\section{A strategy indicating only lines}
+
+\begin{lemma}\label{lem:lines}
+From any position satisfying
+\begin{equation}\label{eq:lineconditions}
+s\le2,\qquad |\Rp|\ge s,\qquad e+\beta<\taux{s},
+\end{equation}
+Dominator can guarantee a total play length of at most thirteen.
+\end{lemma}
+
+\begin{proof}
+If $e<0$, the preceding observation applies. Otherwise, Dominator indicates an undominated line $L$ containing an undominated point, for as long as such a line exists.
+
+If Staller selects $L$, the move dominates $L$ and at least one new point, so $e$ decreases by at least one. Since $L$ contained no selected point, $\beta$ increases by one. Thus $e+\beta$ does not increase, while $s$ and $|\Rp|$ remain unchanged.
+
+Suppose instead that Staller selects $p\in L$. Let $m\ge1$ be the number of undominated lines through $p$, and let $h$ count the selected lines through $p$ that avoided the previous set $S$. At most $s$ of the four lines through $p$ contain a previously selected point; every other line is undominated or one of these $h$ selected lines. Hence $m+h\ge4-s$. Selecting $p$ decreases $e$ by at least $m-1$ and decreases $\beta$ by $h$, so
+\[
+(e+\beta)'\le e+\beta-(3-s)
+ <\taux{s}-(3-s)=\taux{s+1}.
+\]
+Also, $|\Rp|$ increases by $m\ge1$, whereas $s$ increases by one, preserving $|\Rp|\ge s$. If the new value of $s$ is three, then $e+\beta<\taux{3}=0$, and therefore $e<0$. Otherwise all conditions in \eqref{eq:lineconditions} persist.
+
+If no undominated line contains an undominated point, then $U=\varnothing$. Indeed, if $p\in U$, none of its four lines is selected, and each must be dominated by a point of $S$. These four selected points must be distinct, since two lines through $p$ meet only at $p\notin S$. This would force $s\ge4$, a contradiction.
+
+Once all points are dominated, each further move dominates a new line. The total play length is at most
+\[
+s+t+|W|=s+t+13-t-|\Rp|\le13.
+\]
+The procedure terminates: selecting an indicated line dominates a new point, while selecting a point increases $s$, which forces $e<0$ upon reaching three.
+\end{proof}
+
+\section{Four selected lines with no three concurrent}
+
+\begin{lemma}\label{lem:quad}
+Suppose that four lines with no three concurrent have been selected, together with at most two points, all lying in their union. Dominator can force $e<0$ within at most three further moves.
+\end{lemma}
+
+\subsection{The configuration follows from the plane axioms}
+
+Call the selected lines $T_1,T_2,T_3,T_4$, and put $v_{ij}=T_i\cap T_j$ for $i<j$. These six points are distinct. Each $T_i$ has one further point $w_i$, lying on none of the other three selected lines. Their union has ten points; the three remaining points are undominated.
+
+Write
+\[
+A=12\mid34,\qquad B=13\mid24,\qquad C=14\mid23.
+\]
+The line $D_A$ through $v_{12},v_{34}$ already meets all four $T_i$ at these two vertices, so its other two points lie outside their union. Define $D_B,D_C$ similarly. These three distinct lines each contain two of the three outside points. They therefore correspond to the three pairs of outside points, which are noncollinear. Label those points $u_A,u_B,u_C$ so that $u_A\notin D_A$, and similarly for $B,C$. Then
+\begin{equation}\label{eq:diagonals}
+\begin{aligned}
+D_A&=\{v_{12},v_{34},u_B,u_C\},\\
+D_B&=\{v_{13},v_{24},u_A,u_C\},\\
+D_C&=\{v_{14},v_{23},u_A,u_B\}.
+\end{aligned}
+\end{equation}
+
+The fourth line through $v_{ij}$, besides $T_i,T_j,D_{ij\mid kl}$, meets $T_k,T_l$ at $w_k,w_l$: meeting another intersection vertex of the $T_i$ would force it to be one of the three lines already listed. Its last point is outside the four selected lines and outside $D_{ij\mid kl}$, which it already meets at $v_{ij}$. Thus this fourth line is
+\begin{equation}\label{eq:otherlines}
+E_{ij}=\{v_{ij},w_k,w_l,u_{ij\mid kl}\},
+\qquad \{i,j,k,l\}=\{1,2,3,4\}.
+\end{equation}
+The four $T_i$, three $D$-lines and six $E_{ij}$ are all thirteen lines. Equations \eqref{eq:diagonals}--\eqref{eq:otherlines} were obtained directly from the plane axioms.
+
+\subsection{All possible sets of selected points}
+
+If $c$ of the four selected lines meet $S$, then, for $s\le2$,
+\[
+|R|=10-s,
+\qquad
+|\Rp|=4s-\binom{s}{2}-c.
+\]
+Thus $e=2$ if $S=\varnothing$. With one selected point, $e=0$ at a point $w_i$ and $e=1$ at a vertex $v_{ij}$. With two selected points, $e=c-3$. Up to relabelling the four lines, the following eight rows exhaust the possibilities.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+Selected points $S$ & $e$ & Dominator's strategy\\
+\midrule
+$\varnothing$ & $2$ & Indicate undominated points.\\
+$\{w_1\}$ & $0$ & Indicate $E_{12}$.\\
+$\{v_{12},w_3\}$ & $0$ & Indicate $E_{23}$.\\
+$\{v_{12},v_{13}\}$ & $0$ & Indicate $u_C$.\\
+$\{v_{12}\}$ & $1$ & Indicate $u_B$, then $D_C$ if needed.\\
+$\{v_{12},v_{34}\}$ & $1$ & The same two-step strategy.\\
+$\{w_1,w_2\}$ & $-1$ & The conclusion already holds.\\
+$\{w_1,v_{12}\}$ & $-1$ & The conclusion already holds.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The three rows with \texorpdfstring{$e=0$}{e = 0}}
+
+The next table lists every possible response and its gain $g$, the number of newly dominated vertices. All entries follow from \eqref{eq:diagonals}--\eqref{eq:otherlines}; each indication is undominated.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth} Y l@{}}
+\toprule
+Position and indication & Responses, in order & Gains $g$\\
+\midrule
+$S=\{w_1\}$; $E_{12}$
+ & $E_{12},v_{12},w_3,w_4,u_A$ & $2,2,2,2,4$\\
+$S=\{v_{12},w_3\}$; $E_{23}$
+ & $E_{23},v_{23},w_1,w_4,u_C$ & $2,2,2,2,3$\\
+$S=\{v_{12},v_{13}\}$; $u_C$
+ & $u_C,D_A,D_B,E_{14},E_{23}$ & $3,2,2,2,2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In every case $g\ge2$, and \eqref{eq:potential} gives $e'<0$. For example, in the first row $E_{12}=\{v_{12},w_3,w_4,u_A\}$ is undominated. The dominated points $v_{12},w_3,w_4$ have, respectively, the undominated line pairs $D_A,E_{12}$; $E_{12},E_{14}$; and $E_{12},E_{13}$. Selecting $E_{12}$ dominates it and $u_A$. Selecting $u_A$ dominates $u_A,D_B,D_C,E_{12}$.
+
+\subsection{The two rows with \texorpdfstring{$e=1$}{e = 1}}
+
+Let $S=\{v_{12}\}$ or $S=\{v_{12},v_{34}\}$. Dominator indicates $u_B$. In both cases the responses and gains are
+\[
+\begin{array}{c|ccccc}
+\text{response}&u_B&D_A&D_C&E_{13}&E_{24}\\ \hline
+g&4&2&3&2&2.
+\end{array}
+\]
+Responses $u_B,D_C$ immediately give $e<0$. Each of the other three gives $e=0$.
+
+In the latter case, Dominator indicates $D_C=\{v_{14},v_{23},u_A,u_B\}$. This line and $u_A$ are still undominated. Every response dominates at least two new vertices:
+\begin{itemize}
+\item $D_C$ dominates itself and $u_A$;
+\item $v_{14}$ dominates $D_C,E_{14}$;
+\item $v_{23}$ dominates $D_C,E_{23}$;
+\item $u_A$ dominates itself and at least $D_B,D_C$;
+\item the now dominated point $u_B$ dominates $D_C$ and at least one of $E_{13},E_{24}$, since at most one of these two lines was selected on the previous move.
+\end{itemize}
+Thus $e<0$ within two moves.
+
+\subsection{No selected point}
+
+If $S=\varnothing$, initially $e=2$. Dominator indicates undominated points. As long as Staller responds with lines, every response dominates the chosen line itself and at least one new point: without selected points, every unselected line is undominated. Each such response decreases $e$ by at least one.
+
+If Staller instead selects the indicated point, all four of its lines are undominated, so the gain is five and $e$ decreases by four. Hence $e<0$ within three moves. If there are no undominated points sooner, then already $|R|=13$ and $e\le-1$. This completes the proof of Lemma~\ref{lem:quad}.\hfill$\square$
+
+\section{Opening strategy and proof of the theorem}
+
+Dominator indicates arbitrary undominated vertices until three points or three lines have first been selected. If the game ends sooner, fewer than thirteen moves have been played. By duality, assume $t=3$ and $s\le2$.
+
+Let $a$ count the points of $S$ lying on no selected line, and let $\varepsilon=1$ if the three selected lines are concurrent and $\varepsilon=0$ otherwise. Their union has $9+\varepsilon$ points. For $s\le2$, exactly $4s-\binom{s}{2}$ lines meet $S$, so
+\[
+|R|=9+\varepsilon-s+a,
+\qquad
+|\Rp|=4s-\binom{s}{2}-3+\beta.
+\]
+Consequently,
+\begin{equation}\label{eq:triangle}
+e+\beta=\taux{s}-\varepsilon-a.
+\end{equation}
+Also $|\Rp|\ge s$: this is immediate for $s=0$; for $s=1$, at least one of the four lines through the selected point is outside $T$; for $s=2$, at least four of the seven lines meeting $S$ are outside $T$.
+
+If $\varepsilon+a>0$, equation~\eqref{eq:triangle} gives the hypotheses of Lemma~\ref{lem:lines}. Otherwise the three selected lines form a triangle and all selected points lie in their union. The four outside points are undominated. Dominator indicates any one of them, say $u$.
+
+\paragraph{Response 1: the point $u$.}
+Before the move, $e\le3-s$. Indeed, if $s=0$, then $\beta=3$ and $e=3$; if $s=1$, the selected point lies on at most two triangle sides, so $\beta\ge1$ and $e\le2$; if $s=2$, then $e=1-\beta\le1$. At least $4-s$ lines through $u$ are undominated: none is selected and at most $s$ meet $S$. Selecting $u$ therefore dominates $u$ and at least $4-s$ new lines. Equation~\eqref{eq:potential} gives $e'\le-1$.
+
+\paragraph{Response 2: a line through $u$ and a triangle vertex.}
+Such a line contains exactly one triangle vertex, since a line through two vertices would be a triangle side and would not contain $u$. The four resulting selected lines cover eleven points and have exactly one triple point. The selected points remain at most two and lie in their union. Counting gives
+\[
+|R|=11-s,\qquad
+|\Rp|=4s-\binom{s}{2}-4+\beta,
+\qquad e+\beta=\taux{s}-1.
+\]
+Again $|\Rp|\ge s$: at most three of the four selected lines pass through any selected point, while at least three of the seven lines meeting two selected points are outside the new $T$. Lemma~\ref{lem:lines} applies.
+
+\paragraph{Response 3: a line through $u$ avoiding the triangle vertices.}
+The three lines joining $u$ to the triangle vertices are distinct, and $u$ lies on four lines. Exactly one response is therefore of this type. It produces four selected lines with no three concurrent. The at most two selected points remain in their union. Lemma~\ref{lem:quad} forces $e<0$, and hence a total play length of at most thirteen.
+
+These are all possible responses. Thus $\gi(H_\Pi)\le13$, and the lower bound in Section~1 proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Attribution, scope and supplementary checks}
+
+The potential, Lemma~\ref{lem:lines}, and the reduction to a triangle specialize the arguments in Sections~1--2 and~4 of Bhargava's \texttt{PROOF.md}~\cite{bhargava}, at commit \texttt{38e12b5}. The explicit local closure in Lemma~\ref{lem:quad} supplies a geometric treatment of the case handled there by a computational certificate. The four-line configuration is derived from the axioms, so uniqueness of the plane of order three is not an input.
+
+For priority context, the parallel repository FlareZ123/sniper already contains an analytic candidate for all orders $q\ge3$, using rank and minimal circuits~\cite{parallel}. This note does not claim to be the first theoretical proof of the result; it presents a local argument for checking and discussion.
+
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{original}
+X.~Yu, F.~Romaniello, J.~Liu and R.-X.~Hao,
+\emph{The Heawood graph and the indicated domination game},
+Proposition~4.1 and Question~5.3,
+\href{https://arxiv.org/abs/2611.38026}{arXiv:2611.38026}.
+
+\bibitem{bhargava}
+M.~Bhargava,
+\emph{The indicated domination number of the incidence graph of a projective plane},
+\texttt{PROOF.md}, version at commit \texttt{38e12b5},
+\href{https://github.com/mrigankswork/indicated-domination-projective-planes/blob/38e12b5185720641339cda93880e1f4f78d90ab5/PROOF.md}{repository source}.
+The source text is licensed under CC~BY~4.0; this note adapts and specializes the arguments identified above.
+
+\bibitem{parallel}
+FlareZ123/sniper,
+\emph{Complete analytic candidate: indicated domination of every projective plane of order at least three},
+version at commit \texttt{72c15fa},
+\href{https://github.com/FlareZ123/sniper/blob/72c15fa8d20a6e67b41993c5177c1a1d7c3aa190/problems/projective-plane-indicated-domination/im-results/all-planes-rank-defect-agent25.md}{repository source}.
+The document presents itself as a candidate subject to review.
+\end{thebibliography}
+\endgroup
+
+\end{document}

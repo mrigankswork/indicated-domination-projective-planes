@@ -13,6 +13,7 @@ The game: Dominator names a vertex that is not yet dominated, Staller selects a 
 **Proof: [PROOF.md](PROOF.md)** (about two pages).
 For q ≥ 4 it is a counting argument by hand, for all planes: Dominator may play anything until q points or q lines have been selected, and then wins with one of two simple strategies (only points, or only lines).
 For q = 3 it is a finite computation, with a strategy certificate.
+A short hand proof of the q = 3 case, contributed by Federico Romaniello, is in [notes/q3-local-proof.pdf](notes/q3-local-proof.pdf) (checked step by step by a separate Claude session; not peer reviewed). The certificate remains as an independent computer check.
 
 ## Beyond projective planes: 2-designs (new, 8 December 2026)
 **[DESIGNS.md](DESIGNS.md)** extends the question to incidence graphs of 2-(v,k,λ) designs with b blocks. Proved there: b <= γ_i <= b+1 for every design; γ_i = b under a **packing criterion** (any design with a parallel class, k = 2, k = v-1, affine spaces, point-line designs of PG(n,q) for n >= 3, Hermitian unitals, every STS(13) and STS(15)); γ_i = b for **every** design of fixed block size k on enough points; and bounds on every play (Grundy domination) for a prime criterion and for dense symmetric designs. The Fano plane is the only known design with γ_i != b, and we conjecture it is the only one. The symmetric case with λ >= 2 was claimed independently on 4 December 2026 (FlareZ123/sniper); see the credit section of DESIGNS.md. Not peer reviewed, not in Lean; programs in [checks/designs/](checks/designs/) (`./run_all.sh`).
@@ -55,6 +56,9 @@ The proof for q ≥ 4 does not depend on any program. GitHub Actions runs all of
 - The value for **q = 3** was announced earlier, on 1 December 2026, 16:17 UTC, in [lluiseriksson/frontier-knowledge-hub](https://github.com/lluiseriksson/frontier-knowledge-hub) (commit 9d0d33e). We have not examined that certificate.
 - A different proof for all planes was posted later, on 4 December 2026, in FlareZ123/sniper (commit 585539d).
 - We found no claim for q ≥ 4 or for all planes. Searched on 1 December 2026 (last at 18:59 UTC), before our first commit (19:01 UTC): arXiv, GitHub code/commits/issues, MathOverflow, Mathematics Stack Exchange, Zenodo, web. Not checked: papers citing 2611.38026 (not indexed yet), OSF, SSRN, subscription databases.
+
+## Acknowledgements
+Federico Romaniello (University of Basel) pointed out two errors in ancillary files, corrected in a090338, and contributed the q = 3 note in [notes/](notes/).
 
 ## Licence
 Code: MIT ([LICENSE](LICENSE)). Text: [LICENSE-docs.md](LICENSE-docs.md).
