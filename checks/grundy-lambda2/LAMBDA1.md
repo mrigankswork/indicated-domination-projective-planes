@@ -85,5 +85,7 @@ Theorem 3.1; Barioli et al. 2009.)
 
 Hence **γ_gr(H(D)) = b + 1 for every 2-(v,k,1) design with 2 <= k < v.** ∎
 
-The hypothesis k < v matters only for the upper bound (k = v, λ = 1 forces v = 2, b = 1, H = K2,
-γ_gr = 1 = b, so the formula b + 1 would be false there; k < v is in Conjecture G's hypotheses).
+The hypothesis k < v matters only for the upper bound. With k = v and λ = 1 the design is a single
+block on all v points, so b = 1 and H = K_{1,v}, a star, with γ_gr(H) = v (play the v leaves one at
+a time; each footprints itself). For v = 2 this is P_3 with γ_gr = 2 = b + 1, but for every v >= 3
+γ_gr = v > b + 1 = 2, so the formula fails there; k < v is in Conjecture G's hypotheses.

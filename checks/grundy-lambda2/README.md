@@ -15,7 +15,7 @@ python3 fetch_triplanes.py data            # only the download: data/sol-spence2
 python3 verify_triplanes.py data/spence-25-9-3.txt data/25_9_3.gz data   # input checks (pynauty)
 python3 compare_results.py results/claude-all100.log results/*.jsonl     # the recorded 100-design comparison
 python3 replay_play.py certificate.json    # trivial legality check of any claimed play
-python3 check_midpoint_arithmetic.py      # exact arithmetic of Theorem 10, all parameter sets with v <= 20000 (about 1 min)
+python3 check_midpoint_arithmetic.py      # exact arithmetic of Theorem 10, all parameter sets with k > 2λ, v <= 20000, every λ: 47,837 sets (about 2 min)
 python3 check_lambda4_edges.py            # the edge-family case of Theorem 12 (expected: 0)
 ```
 
@@ -37,7 +37,7 @@ Expected: `DISAGREEMENTS: 0`; every design answers NO at b+1, so the longest pla
 | `SINGLETON-LEMMA.md` | the one pruning rule both searches share, as a standalone lemma with proof and a worked example |
 | `LAMBDA1.md` | the λ = 1 case (γ_gr = b+1; known) with the exact statement of Bacsó et al., Theorem 17 |
 | `theorem-lambda-ge-k-1.md` | Sol's proof of Theorem 9 (λ >= max{2, k-1}), as reviewed |
-| `check_midpoint_arithmetic.py` | exact check of the inequalities in Theorem 10, steps 1-4, for every integral symmetric parameter set with k > 2λ, v <= 20000 |
+| `check_midpoint_arithmetic.py` | exact check of the inequalities in Theorem 10, steps 1-4, for every integral symmetric parameter set with k > 2λ and v <= 20000, all λ (λ runs to (20000-3)/4, since k > 2λ forces v >= 4λ+3; λ = 2 with k odd is left out by the prime criterion): 47,837 sets, 0 failures |
 | `check_lambda4_edges.py` | brute force of the last case (eight 5-sets on seven points) of Theorem 12 |
 
 Triplane sources: Spence, https://www.maths.gla.ac.uk/~es/symmdes/25-9-3 (SHA-256 7aad42e6…e5e0);

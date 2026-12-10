@@ -234,7 +234,7 @@ Proof. If k <= 2λ, then 2k >= v+1 and Theorem 7 applies. So let k > 2λ, that i
    - Next write j - t = v/2 - z with z ∈ [x-1, x+1]. Then 2φ(v/2 - z) - v = ((z-ρ)v - 2z²)/(v/2 - z + ρ). This equals -4ρ²/v at z = x-1 and is >= 0 at z = x+1, so it is >= -4ρ²/v throughout.
    - Finally, 4ρ² <= v when 2 < x <= 4 (since v - 4ρ² >= -x² + 7x - 3 > 0), and 3ρ² < v when x >= 4. So (2φ(t) - v) + (2φ(j-t) - v) >= 0.
 
-   This arithmetic was also checked exactly by a program for every integral parameter set with v <= 20000.
+   This arithmetic was also checked exactly by a program for every integral parameter set with k > 2λ and v <= 20000, for all λ (47,837 sets).
 2. *Same majority type.* Cut at j = ⌊(v+1)/2⌋. Apply step 1 to y_1, ..., y_j and to the reversed prefix x_L, ..., x_{j+1}. Each contains at least v/2 - d* vertices of a single type, its majority.
 
    Suppose the two majority types differ. Then the early majority and the late majority form a point set and a block set with no incidences, because y_i ∉ N[x_l] for i <= j < l. Both satisfy size + ρ >= v/2 - 1, since d* <= x = ρ + 1. But v >= 8ρ (as v - 8ρ >= 3x² - 9x + 9 > 0) and v > 8, so (v/2 - 1)² > 9v²/64 >= ρ(v+ρ). This contradicts Lemma 10.4(b).

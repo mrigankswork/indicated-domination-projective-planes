@@ -4,7 +4,7 @@ from math import ceil
 VMAX=20000
 bad=[];cnt=0;midcov=[]
 def cdiv(a,b): return -((-a)//b)
-for lam in range(2,400):
+for lam in range(2,(VMAX-3)//4+1):   # k > 2*lam forces v = 1+k(k-1)/lam >= 4*lam+3
     for k in range(2*lam+1, 10**6):
         if (k*(k-1))%lam: continue
         v=1+k*(k-1)//lam
