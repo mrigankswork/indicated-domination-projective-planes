@@ -58,7 +58,7 @@ The proof for q ≥ 4 does not depend on any program. GitHub Actions runs all of
 - We found no claim for q ≥ 4 or for all planes. Searched on 1 December 2026 (last at 18:59 UTC), before our first commit (19:01 UTC): arXiv, GitHub code/commits/issues, MathOverflow, Mathematics Stack Exchange, Zenodo, web. Not checked: papers citing 2611.38026 (not indexed yet), OSF, SSRN, subscription databases.
 
 ## Acknowledgements
-Federico Romaniello (University of Basel) pointed out two errors in ancillary files, corrected in a090338, and contributed the q = 3 note in [notes/](notes/).
+Federico Romaniello (University of Basilicata) pointed out two errors in ancillary files, corrected in a090338, and contributed the q = 3 note in [notes/](notes/).
 
 ## Licence
 Code: MIT ([LICENSE](LICENSE)). Text: [LICENSE-docs.md](LICENSE-docs.md).
